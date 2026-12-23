@@ -52,3 +52,6 @@ workflows:
       - name: Run lint, test, build, typecheck, e2e
         script: |
           npx nx run-many -t lint test build typecheck e2e
+      - name: Slow step
+        script: |
+          for i in $(seq 1 5); do echo "minute $i"; sleep 60; done
